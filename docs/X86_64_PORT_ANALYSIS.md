@@ -1,17 +1,47 @@
 # Windows x86-64 branch analysis
 
-Status: the experimental Windows x64 module now targets Steam app 4000
-`x86-64` build `26623711`. The new DLL identities, 69 patch spans, engine
-anchors, game hooks and filesystem provider are verified against staged copies.
-The native tests and offline codec probes pass. The owner reports that
-`bm_features` works in-game and a small -> large -> small map cycle correctly
-applies and restores module patch state. This is a reported map-level test, not
-an exhaustive feature or boundary certification. The gameplay and transition
-results in the previous-build section are from `26439081` and do not establish
-compatibility with the new build. The public-branch module remains separate and
-unchanged.
+Status: the experimental Windows x64 module now targets Steam app 4000 `x86-64` build `27098851`. It passes
+the offline checks, and the owner reports that it works as it should in-game. The public-branch module is separate.
 
-## Build 26623711 retarget
+## Build 27098851 retarget
+
+Read-only analysis copies of the four DLLs are under the ignored `work/analysis/27098851-x86-64` tree; the Steam
+installation was not modified. All four changed.
+
+| File | SHA-256 |
+|---|---|
+| `engine.dll` | `820EE9E57E87BECA001DC6E92EB7A9658E50BF238610DE424DD666F5D94C0677` |
+| `client.dll` | `2872130C441A77FBFA9A911D7CF6CADB8DA873C98C88784FF79380726DE3FB9E` |
+| `server.dll` | `0263F2B3E4504F8D423F7459F6435DA9C0EA1BDFD67EF2D7E59A21C56B7861DE` |
+| `filesystem_stdio.dll` | `0C3DEC29640919C0B1BD652F1C2DE9F5B064B3E864888014DE484A57B9FA8986` |
+
+Method: code sites were located by matching instruction sequences between the 26623711 and 27098851 DLLs, with
+relocatable operands masked; data sites were followed through the instructions that reference them. The one-off
+scripts (`match.py`, `gen.py`, `rest.py`, `verify.py`) are kept in the ignored analysis folder.
+
+- 85 static patch spans, as before. The immediate patches replace the same stock bytes as in 26623711.
+- `AddLeafPortals` was recompiled (now at engine RVA `0xBFF30`). It holds the same 16 world-box constants in the
+  same order; the `LV-xx` sites were mapped by that order.
+- Redirected loads point at relocation-free `+-32768.0f` values in read-only data.
+- The CRC getter moved to `0x1AD210`. CRC function/global are `0x1AC990` / `0x8B05E4`; host state is `0x8B61D0`.
+  `SendTable_Init` changed around the CRC store; the CRC function itself is unchanged. The module still has to
+  reproduce the stored CRC at run time before writing.
+- Host hook `0x15BC80`, client sign-on hook `0xAA830`, Lua enum hooks `0xFE2B0` (server) and `0x854A0` (client).
+  These functions match the old ones instruction for instruction.
+- Sound entry/scale `0x213609` / `0x39F13C`; client hook replay pointer `0x4FA7D8`.
+- Filesystem vtable `0xAFC18`, slots `0x20800`, `0x24BF0`, `0x1EEB0`, `0x148F0`, `0x22E10`.
+- `r_mapextents` object, name and default string: client RVAs `0xA3B580`, `0x6EABB8`, `0x6EABAC`. The ConVar and
+  SendProp field offsets were carried over unchanged and are checked at run time.
+- The counts of `+-16384.0f` immediates and constant loads in engine, server and client code are unchanged.
+
+Offline checks: `tools/test-module-x86-64.cmd` passes; `probe_coord.py` (234 cases and three packed sequences per
+mode), `probe_sound.py` (288 cases per block) and `probe_quantized.py` (771 cases per property) pass against the
+new `engine.dll`.
+
+In-game: the owner reports that the module works as it should. No console output or list of cases was recorded, so
+individual hooks, map transitions, features, boundaries and multiplayer are not separately certified.
+
+## Previous build: 26623711 retarget
 
 The app manifest reports branch `x86-64`, build `26623711`. Read-only analysis
 copies are under the ignored `work/analysis/26623711-x86-64` tree; the Steam
@@ -24,7 +54,7 @@ installation was not modified.
 | `server.dll` | `4CEB04AAF56E0F2BFACAD188770F1987C0ED324ABB1B1AA95D4DA4A6C683FA3E` |
 | `filesystem_stdio.dll` | `ED28870DCDB75817B0F81F83835550B69CA204D98B06BDF7017CDDBDFFC2017F` |
 
-The target table is in `module/targets/win64_branch.h`. All 69 stock
+The target table is `module/targets/win64_branch.h`. All 69 stock
 spans match the new files, with no duplicate site IDs. The five engine CRC/host
 anchors, both engine hook prologues, all four file hashes, the sound entry and
 scale bytes, and the filesystem vtable and first five slots were checked against
@@ -119,9 +149,9 @@ sound hook. All 69 stock spans matched the running game's memory.
   its object address. The branch copy encodes live `r_mapextents` writes; its
   stock object, pointer layout and decoded values matched live memory.
 
-## Offline checks
+## Offline checks (probe descriptions)
 
-Both probes check the engine SHA-256 and modify only emulated memory. Run from
+The probes now target build 27098851; the results below are from 26439081. They check the engine SHA-256 and modify only emulated memory. Run from
 the repository root with the documented tooling dependencies installed:
 
 ```powershell

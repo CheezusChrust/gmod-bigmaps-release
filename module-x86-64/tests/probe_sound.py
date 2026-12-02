@@ -8,35 +8,35 @@ from unicorn.x86_const import (UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RBX, UC_
 import probe_coord as probe
 
 
-START = 0x180211C49
-END = 0x180212084
+START = 0x180213609
+END = 0x180213A44
 STUB = 0x30001000
-SOUND_ENTRY = bytes.fromhex("f30f100d3bb418004585c90f8413010000")
+SOUND_ENTRY = bytes.fromhex("f30f100d2bbb18004585c90f8413010000")
 DEST = probe.codec.PROP + 0x100
 PREVIOUS = probe.codec.PROP + 0x200
-WRITER_START = 0x18014F5C5
-WRITER_END = 0x18014F776
+WRITER_START = 0x18014FF75
+WRITER_END = 0x180150126
 WRITER_SITES = (
-    (0x18014F63A, "41b80c000000", "41b80d000000"),
-    (0x18014F6C9, "41b80c000000", "41b80d000000"),
-    (0x18014F758, "41b80c000000", "41b80d000000"),
+    (0x18014FFEA, "41b80c000000", "41b80d000000"),
+    (0x180150079, "41b80c000000", "41b80d000000"),
+    (0x180150108, "41b80c000000", "41b80d000000"),
 )
 SITES = (
-    (0x180211C5F, "8d41f4", "8d41f3"),
-    (0x180211C65, "44230df45a1f00", "44230df85a1f00"),
-    (0x180211C74, "c1ea0c", "c1ea0d"),
-    (0x180211D57, "41c1e114", "41c1e113"),
-    (0x180211D5B, "41c1f914", "41c1f913"),
-    (0x180211DE5, "8d41f4", "8d41f3"),
-    (0x180211DEB, "44230d6e591f00", "44230d72591f00"),
-    (0x180211DFA, "c1ea0c", "c1ea0d"),
-    (0x180211EDD, "41c1e114", "41c1e113"),
-    (0x180211EE1, "41c1f914", "41c1f913"),
-    (0x180211F6B, "8d41f4", "8d41f3"),
-    (0x180211F71, "44230de8571f00", "44230dec571f00"),
-    (0x180211F80, "c1ea0c", "c1ea0d"),
-    (0x180212062, "41c1e114", "41c1e113"),
-    (0x180212066, "41c1f914", "41c1f913"),
+    (0x18021361F, "8d41f4", "8d41f3"),
+    (0x180213625, "44230dc4661f00", "44230dc8661f00"),
+    (0x180213634, "c1ea0c", "c1ea0d"),
+    (0x180213717, "41c1e114", "41c1e113"),
+    (0x18021371B, "41c1f914", "41c1f913"),
+    (0x1802137A5, "8d41f4", "8d41f3"),
+    (0x1802137AB, "44230d3e651f00", "44230d42651f00"),
+    (0x1802137BA, "c1ea0c", "c1ea0d"),
+    (0x18021389D, "41c1e114", "41c1e113"),
+    (0x1802138A1, "41c1f914", "41c1f913"),
+    (0x18021392B, "8d41f4", "8d41f3"),
+    (0x180213931, "44230db8631f00", "44230dbc631f00"),
+    (0x180213940, "c1ea0c", "c1ea0d"),
+    (0x180213A22, "41c1e114", "41c1e113"),
+    (0x180213A26, "41c1f914", "41c1f913"),
 )
 
 
@@ -90,9 +90,9 @@ def check(width):
             raise RuntimeError("Unexpected sound-reader entry instructions")
         machine.mem_map(STUB, 0x1000)
         jump = bytes.fromhex("ff2500000000")
-        stub = (bytes.fromhex("41ffc55048b8") + struct.pack("<Q", 0x18039D08C) +
+        stub = (bytes.fromhex("41ffc55048b8") + struct.pack("<Q", 0x18039F13C) +
                 bytes.fromhex("f30f1008584585c9750e") +
-            jump + struct.pack("<Q", 0x180211D6D) + jump + struct.pack("<Q", 0x180211C5A))
+            jump + struct.pack("<Q", 0x18021372D) + jump + struct.pack("<Q", 0x18021361A))
         machine.mem_write(STUB, stub)
         machine.mem_write(START, jump + struct.pack("<Q", STUB) + b"\x90" * 3)
         for address, original, replacement in SITES:
