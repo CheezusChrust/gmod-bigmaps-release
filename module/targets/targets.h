@@ -4,6 +4,8 @@
 //   win64.h      Windows x64: game and dedicated server
 //   win32.h      Windows x86: game and dedicated server
 //   linux_x86.h  Linux x86 (srcds_linux): dedicated server only
+//   win64_branch.h  Windows x64, Steam x86-64 branch: game only. Selected by BM_X86_64_BRANCH, which the
+//                   module-x86-64/ sources define before their first include.
 #pragma once
 
 #include <stddef.h>
@@ -49,7 +51,12 @@ struct MapExtentsVar { unsigned objRva, nameRva, defaultRva, offName, offParent,
 
 }  // namespace bm
 
-#if defined(_WIN64)
+#if defined(BM_X86_64_BRANCH)
+#if !defined(_WIN64)
+#error "The x86-64 branch module supports Windows x64 only"
+#endif
+#include "win64_branch.h"
+#elif defined(_WIN64)
 #include "win64.h"
 #elif defined(_WIN32)
 #include "win32.h"

@@ -24,7 +24,7 @@ installation was not modified.
 | `server.dll` | `4CEB04AAF56E0F2BFACAD188770F1987C0ED324ABB1B1AA95D4DA4A6C683FA3E` |
 | `filesystem_stdio.dll` | `ED28870DCDB75817B0F81F83835550B69CA204D98B06BDF7017CDDBDFFC2017F` |
 
-The target table is in `module-x86-64/targets/win64_branch.h`. All 69 stock
+The target table is in `module/targets/win64_branch.h`. All 69 stock
 spans match the new files, with no duplicate site IDs. The five engine CRC/host
 anchors, both engine hook prologues, all four file hashes, the sound entry and
 scale bytes, and the filesystem vtable and first five slots were checked against

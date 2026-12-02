@@ -13,10 +13,10 @@
 // stock or the patched values. Any mismatch refuses the whole change.
 #pragma once
 
-#include "../common/engine.h"
-#include "../common/log.h"
-#include "../common/map_check.h"
-#include "../common/sendtable.h"
+#include "../../module/common/engine.h"
+#include "../../module/common/log.h"
+#include "../../module/common/map_check.h"
+#include "../../module/common/sendtable.h"
 #include "convar_encoding.h"
 #include "sound_hook_win.h"
 

@@ -1,5 +1,5 @@
-#define BM_BRANCH_SYNTAX_CHECK 1
-#include "../common/patch_sites.h"
+#define BM_X86_64_BRANCH 1
+#include "../../module/common/patch_sites.h"
 #include "../bigmaps/sound_hook_win.h"
 #include <cstdio>
 

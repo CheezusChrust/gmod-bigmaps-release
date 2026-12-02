@@ -5,6 +5,10 @@ This separate Windows 64-bit game module targets Steam app 4000 `x86-64` build
 It verifies exact DLL hashes, patch bytes, SendProps, CRC anchors and the game
 filesystem before writing. A different game update requires a new port.
 
+This folder holds only what differs from the public module. `common/`, `targets/` (including
+`win64_branch.h`) and `lua_enums.h` are shared from [module/](../module/), so a change there needs both
+modules rebuilt and tested.
+
 Build from the repository root with Visual Studio 2022 C++ tools and Windows SDK
 `10.0.19041.0`:
 

@@ -45,6 +45,9 @@ immediates and loads of the shared `+-16384.0f` literals. The immediates are wid
 are redirected to existing `+-32768.0f` literals. Not covered: `PolyFromPlane`'s default 9000-unit half-size, which
 also truncates very large leaves in stock.
 
+The [x86-64 branch module](../module-x86-64/README.md) shares `common/`, `targets/` and `lua_enums.h` from
+`module/` and keeps its own entry point, patcher and hooks. After changing a shared file, build and test both.
+
 Each build compiles `bigmaps.cpp`; the headers are intentionally split for
 review and maintenance, not linked as separate binaries.
 

@@ -10,7 +10,7 @@
 #pragma once
 
 #include "patcher.h"
-#include "../common/emitter.h"
+#include "../../module/common/emitter.h"
 #include "client_hook_replay.h"
 
 namespace

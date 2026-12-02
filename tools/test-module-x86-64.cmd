@@ -12,7 +12,7 @@ if not exist "%DIR%" mkdir "%DIR%"
 if errorlevel 1 exit /b 1
 pushd "%DIR%"
 if errorlevel 1 exit /b 1
-cl /nologo /Zs /MT /O2 /EHsc /W4 /WX /DBM_BRANCH_SYNTAX_CHECK "%~dp0..\module-x86-64\bigmaps\bigmaps.cpp"
+cl /nologo /Zs /MT /O2 /EHsc /W4 /WX "%~dp0..\module-x86-64\bigmaps\bigmaps.cpp"
 if errorlevel 1 (popd & exit /b 1)
 cl /nologo /MT /O2 /EHsc /W4 /WX "%~dp0..\module-x86-64\tests\sound_trampoline.cpp" /Fe:sound_trampoline_test.exe
 if errorlevel 1 (popd & exit /b 1)

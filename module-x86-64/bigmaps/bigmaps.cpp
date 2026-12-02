@@ -1,5 +1,8 @@
 // Experimental Windows x64 game module for Steam x86-64 branch build 26623711.
 
+// common/, targets/ and lua_enums.h are shared with the public module in ../../module/.
+#define BM_X86_64_BRANCH 1  // selects module/targets/win64_branch.h; must precede every include
+
 #include "patcher.h"
 
 namespace
@@ -11,7 +14,7 @@ bool g_gameMode = false;  // loaded in the game (no dedicated-server module pres
 
 #ifdef _WIN32
 #include "game_hooks_win.h"
-#include "lua_enums.h"
+#include "../../module/bigmaps/lua_enums.h"
 #else
 namespace
 {

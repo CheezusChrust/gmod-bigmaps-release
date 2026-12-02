@@ -14,8 +14,8 @@
 // that state's enum function has run: the hook then applies from the next map's state.
 #pragma once
 
+// Shared with module-x86-64/, which has its own patcher.h: bigmaps.cpp includes patcher.h before this header.
 #include "../common/emitter.h"
-#include "patcher.h"
 
 namespace
 {
