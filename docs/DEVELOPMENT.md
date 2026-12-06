@@ -1,11 +1,41 @@
 # Development
 
-The module targets stock binaries from game app 4000 public build `25375506`
-and dedicated-server app 4020 public build `25375525`. It validates identities
-and expected memory before patching; do not assume a later build is compatible.
-The per-build patch tables in [targets/](../module/targets/) are specific to
-those files. Detailed site provenance and historical analysis remain in the
-separate research project.
+The Windows module targets stock binaries from game app 4000 public build
+`27128702` and dedicated-server app 4020 public build `27128718` (the server's
+`engine.dll`, `server.dll` and `filesystem_stdio.dll` are identical to the
+game's; only `dedicated.dll` differs). The Linux x86 target has not been
+updated and still targets dedicated-server build `25375525`. The module
+validates identities and expected memory before patching; do not assume a
+later build is compatible. The per-build patch tables in
+[targets/](../module/targets/) are specific to those files. Detailed site
+provenance and historical analysis remain in the separate research project.
+
+### Build 27128702 retarget (Windows x86 and x64)
+
+`win64.h` and `win32.h` were re-derived from the 25375506 tables. Code sites
+were mapped by matching instruction sequences with relocatable operands masked,
+cross-checked against `port_sites.py find` (x64 53 VERIFIED + 4 REVIEW, x86
+56 + 7, all reviewed by hand). Data tables were matched by surrounding bytes.
+The `LV-xx` sites were paired by order, because `AddLeafPortals` was recompiled
+with the same 16 (x64) / 19 (x86) constants in the same order. Redirected loads
+point at relocation-free `+-32768.0f` literals in read-only data. Anchors, hook
+prologues, Lua enum hooks, the CRC global, host state, `r_mapextents` and both
+file-system providers were re-derived. The hooked functions keep their
+prologues. `SpawnServer` only gained vector bounds checks.
+
+The multiplayer coordinate readers were recompiled and now reject bit counts
+above 32 (`ReadUBitLong invalid bit count`). The widened counts stay below that
+limit. On x86, the reader's integral path now masks with a constant `0x7FFF`
+instead of deriving the mask from the P5-06a width, so a new site `P5-06e`
+widens it to `0xFFFF`. Without it, integral-mode reads lose the top bit.
+
+Offline checks on copies with the table applied: `emulate_codec.py` (all
+four modes, base and extended cases) and `emulate_quantized.py` (beam and
+effect props, plus x64/x86 cross-decoding), with the emulators' addresses
+mapped to the new build. The unpatched new engines fail the codec check as
+expected. The counts of remaining `+-16384` immediates and literal loads in
+engine, server and client are unchanged. Not yet tested in game or on a live
+server.
 
 ## Source layout
 
