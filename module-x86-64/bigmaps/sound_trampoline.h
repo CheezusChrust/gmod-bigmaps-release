@@ -31,12 +31,12 @@ inline std::size_t BuildSoundTrampoline(unsigned char* output, std::uintptr_t en
         append(&value, sizeof(value));
     };
     append(prefix, sizeof(prefix));
-    address(0x0039F13C);
+    address(0x0039B11C);
     append(middle, sizeof(middle));
     append(jump, sizeof(jump));
-    address(0x0021372D);
+    address(0x00210DBD);
     append(jump, sizeof(jump));
-    address(0x0021361A);
+    address(0x00210CAA);
     return static_cast<std::size_t>(current - output);
 }
 

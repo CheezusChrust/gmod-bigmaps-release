@@ -1,9 +1,44 @@
 # Windows x86-64 branch analysis
 
-Status: the experimental Windows x64 module now targets Steam app 4000 `x86-64` build `27098851`. It passes
-the offline checks, and the owner reports that it works as it should in-game. The public-branch module is separate.
+Status: the experimental Windows x64 module now targets Steam app 4000 `x86-64` build `27129456`. It passes
+the offline checks and has not been tested in-game yet. The public-branch module is separate.
 
-## Build 27098851 retarget
+## Build 27129456 retarget
+
+Read-only analysis copies of the four DLLs are under the ignored `work/analysis/27129456-x86-64` tree; the Steam
+installation was not modified. All four changed.
+
+| File | SHA-256 |
+|---|---|
+| `engine.dll` | `F9F5C82ECE63EDA665DE7B95605862E0305DD937E0F8B303BCFAC7F84F47080C` |
+| `client.dll` | `B5F6D092C06FE3E64A70C67C487D4782AC9995CE9A80CDBD8F3B32CD05F0CC08` |
+| `server.dll` | `29BC78A174FBBC37F639366D3CEA88341EF35186280028E9997DC9EAF7EE22EA` |
+| `filesystem_stdio.dll` | `AA8B2CA59CA602623E0E74705EA1F31E4A355273FC85D66C80615ED844BAA191` |
+
+Method as for 27098851: code sites matched by instruction sequence with relocatable operands masked, data sites
+through their references or unique surrounding bytes. This time the scripts (`gen.py`, `rest.py`, `verify.py` in
+the ignored analysis folder) read the old values from the current header and sources instead of hard-coding them.
+
+- 85 static patch spans. The immediate patches replace the same stock bytes as in 27098851.
+- `AddLeafPortals` (now at engine RVA `0xBF7F0`) has the same 16 constants in the same order; the `LV-xx` sites
+  were paired by that order, and 12 of them also matched individually.
+- Redirected loads point at relocation-free `+-32768.0f` values in read-only data.
+- CRC function/global `0x1AAFB0` / `0x8AB4E4`, getter `0x1AB830`, host state `0x8B10D0`. The CRC function is
+  unchanged; `SendTable_Init` changed around the store again, and the store anchor still matches.
+- Host hook `0x15A5E0`, client sign-on hook `0xAA420`, Lua enum hooks `0xFA030` (server) and `0x855D0` (client).
+  These functions match the old ones instruction for instruction.
+- Sound entry/scale/resume `0x210C99` / `0x39B11C` / `0x210DBD`; the sound function is unchanged. Client hook
+  replay pointer `0x4F5758`.
+- Filesystem vtable `0xAFBE8`, slots `0x20930`, `0x24BF0`, `0x1F120`, `0x14470`, `0x22F40` (all five functions
+  unchanged).
+- `r_mapextents` object, name and default string: client RVAs `0xA36580`, `0x6E5C18`, `0x6E5C0C`.
+- The counts of `+-16384.0f` immediates and constant loads in engine, server and client code are unchanged.
+
+Offline checks: `tools/test-module-x86-64.cmd` passes; `probe_coord.py` (234 cases and three packed sequences per
+mode), `probe_sound.py` (288 cases per block) and `probe_quantized.py` (771 cases per property) pass against the
+new `engine.dll`.
+
+## Previous build: 27098851 retarget
 
 Read-only analysis copies of the four DLLs are under the ignored `work/analysis/27098851-x86-64` tree; the Steam
 installation was not modified. All four changed.

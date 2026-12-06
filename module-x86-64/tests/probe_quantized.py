@@ -5,8 +5,8 @@ import struct
 import probe_coord as probe
 
 
-ENCODE = 0x1801A1FC0
-DECODE = 0x1801A1B80
+ENCODE = 0x1801A0620
+DECODE = 0x1801A01E0
 
 
 def main():
@@ -17,7 +17,7 @@ def main():
         for width in range(33):
             mask = ~(((1 << width) - 1) << offset) & 0xFFFFFFFF
             engine.mem_write(probe.WRITE_MASKS + 4 * (offset * 33 + width), struct.pack("<I", mask))
-    rng = random.Random(27098851)
+    rng = random.Random(27129456)
     for name, bits, limit, flags in (("stock beam", 19, 16384, 0x400), ("wide beam", 20, 32768, 0x400),
                                      ("stock effect", 17, 16384, 0), ("wide effect", 18, 32768, 0)):
         expected_multiplier = probe.codec.f32(((1 << bits) - 1) / (2 * limit))

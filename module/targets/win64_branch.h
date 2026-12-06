@@ -1,12 +1,12 @@
-// Experimental Windows x86-64 target: build 27098851. Live gameplay testing is required.
+// Experimental Windows x86-64 target: build 27129456. Live gameplay testing is required.
 #pragma once
 
 namespace bm
 {
-static const unsigned char s0[] = {0xF3, 0x0F, 0x10, 0x35, 0xA2, 0x0C, 0x19, 0x00};
-static const unsigned char p0[] = {0xF3, 0x0F, 0x10, 0x35, 0xA4, 0xA9, 0x21, 0x00};
-static const unsigned char s1[] = {0xF3, 0x0F, 0x10, 0x3D, 0x0E, 0x69, 0x16, 0x00};
-static const unsigned char p1[] = {0xF3, 0x0F, 0x10, 0x3D, 0x72, 0x5C, 0x16, 0x00};
+static const unsigned char s0[] = {0xF3, 0x0F, 0x10, 0x35, 0xD2, 0xF7, 0x18, 0x00};
+static const unsigned char p0[] = {0xF3, 0x0F, 0x10, 0x35, 0x6C, 0x5A, 0x23, 0x00};
+static const unsigned char s1[] = {0xF3, 0x0F, 0x10, 0x3D, 0x3E, 0x54, 0x16, 0x00};
+static const unsigned char p1[] = {0xF3, 0x0F, 0x10, 0x3D, 0xA2, 0x47, 0x16, 0x00};
 static const unsigned char s2[] = {0x00, 0x00, 0x80, 0xC6, 0x00, 0x00, 0x80, 0xC6, 0x00, 0x00, 0x80, 0xC6};
 static const unsigned char p2[] = {0x00, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0xC7};
 static const unsigned char s3[] = {0x00, 0x00, 0x80, 0x46, 0x00, 0x00, 0x80, 0x46, 0x00, 0x00, 0x80, 0x46};
@@ -15,22 +15,22 @@ static const unsigned char s4[] = {0x00, 0xEC, 0x7F, 0x46};
 static const unsigned char p4[] = {0x00, 0xF6, 0xFF, 0x46};
 static const unsigned char s5[] = {0x00, 0xEC, 0x7F, 0xC6};
 static const unsigned char p5[] = {0x00, 0xF6, 0xFF, 0xC6};
-static const unsigned char s6[] = {0xF3, 0x0F, 0x10, 0x25, 0xB3, 0xD6, 0x1A, 0x00};
-static const unsigned char p6[] = {0xF3, 0x0F, 0x10, 0x25, 0xB5, 0x73, 0x23, 0x00};
-static const unsigned char s7[] = {0xF3, 0x0F, 0x10, 0x2D, 0x0D, 0x33, 0x18, 0x00};
-static const unsigned char p7[] = {0xF3, 0x0F, 0x10, 0x2D, 0x71, 0x26, 0x18, 0x00};
-static const unsigned char s8[] = {0x0F, 0x2F, 0x0D, 0x75, 0xD4, 0x1A, 0x00};
-static const unsigned char p8[] = {0x0F, 0x2F, 0x0D, 0x77, 0x71, 0x23, 0x00};
-static const unsigned char s9[] = {0x0F, 0x2F, 0x0D, 0xDB, 0x30, 0x18, 0x00};
-static const unsigned char p9[] = {0x0F, 0x2F, 0x0D, 0x3F, 0x24, 0x18, 0x00};
-static const unsigned char s10[] = {0x0F, 0x2F, 0x15, 0xFC, 0xD3, 0x1A, 0x00};
-static const unsigned char p10[] = {0x0F, 0x2F, 0x15, 0xFE, 0x70, 0x23, 0x00};
-static const unsigned char s11[] = {0x0F, 0x2F, 0x15, 0x62, 0x30, 0x18, 0x00};
-static const unsigned char p11[] = {0x0F, 0x2F, 0x15, 0xC6, 0x23, 0x18, 0x00};
-static const unsigned char s12[] = {0x0F, 0x2F, 0x15, 0x84, 0xD3, 0x1A, 0x00};
-static const unsigned char p12[] = {0x0F, 0x2F, 0x15, 0x86, 0x70, 0x23, 0x00};
-static const unsigned char s13[] = {0x0F, 0x2F, 0x15, 0xB6, 0x2F, 0x18, 0x00};
-static const unsigned char p13[] = {0x0F, 0x2F, 0x15, 0x1A, 0x23, 0x18, 0x00};
+static const unsigned char s6[] = {0xF3, 0x0F, 0x10, 0x25, 0x13, 0xC0, 0x1A, 0x00};
+static const unsigned char p6[] = {0xF3, 0x0F, 0x10, 0x25, 0xAD, 0x22, 0x25, 0x00};
+static const unsigned char s7[] = {0xF3, 0x0F, 0x10, 0x2D, 0x6D, 0x1C, 0x18, 0x00};
+static const unsigned char p7[] = {0xF3, 0x0F, 0x10, 0x2D, 0xD1, 0x0F, 0x18, 0x00};
+static const unsigned char s8[] = {0x0F, 0x2F, 0x0D, 0xD5, 0xBD, 0x1A, 0x00};
+static const unsigned char p8[] = {0x0F, 0x2F, 0x0D, 0x6F, 0x20, 0x25, 0x00};
+static const unsigned char s9[] = {0x0F, 0x2F, 0x0D, 0x3B, 0x1A, 0x18, 0x00};
+static const unsigned char p9[] = {0x0F, 0x2F, 0x0D, 0x9F, 0x0D, 0x18, 0x00};
+static const unsigned char s10[] = {0x0F, 0x2F, 0x15, 0x5C, 0xBD, 0x1A, 0x00};
+static const unsigned char p10[] = {0x0F, 0x2F, 0x15, 0xF6, 0x1F, 0x25, 0x00};
+static const unsigned char s11[] = {0x0F, 0x2F, 0x15, 0xC2, 0x19, 0x18, 0x00};
+static const unsigned char p11[] = {0x0F, 0x2F, 0x15, 0x26, 0x0D, 0x18, 0x00};
+static const unsigned char s12[] = {0x0F, 0x2F, 0x15, 0xE4, 0xBC, 0x1A, 0x00};
+static const unsigned char p12[] = {0x0F, 0x2F, 0x15, 0x7E, 0x1F, 0x25, 0x00};
+static const unsigned char s13[] = {0x0F, 0x2F, 0x15, 0x16, 0x19, 0x18, 0x00};
+static const unsigned char p13[] = {0x0F, 0x2F, 0x15, 0x7A, 0x0C, 0x18, 0x00};
 static const unsigned char s14[] = {0x31, 0x36, 0x33, 0x38, 0x34, 0x00};
 static const unsigned char p14[] = {0x33, 0x32, 0x37, 0x36, 0x38, 0x00};
 static const unsigned char s15[] = {0x00, 0x00, 0x80, 0x46};
@@ -49,16 +49,16 @@ static const unsigned char s21[] = {0xC7, 0x44, 0x24, 0x20, 0x11, 0x00, 0x00, 0x
 static const unsigned char p21[] = {0xC7, 0x44, 0x24, 0x20, 0x12, 0x00, 0x00, 0x00};
 static const unsigned char s22[] = {0xC7, 0x44, 0x24, 0x20, 0x11, 0x00, 0x00, 0x00};
 static const unsigned char p22[] = {0xC7, 0x44, 0x24, 0x20, 0x12, 0x00, 0x00, 0x00};
-static const unsigned char s23[] = {0xF3, 0x0F, 0x10, 0x3D, 0x85, 0xB6, 0x5A, 0x00};
-static const unsigned char p23[] = {0xF3, 0x0F, 0x10, 0x3D, 0xF9, 0x06, 0x59, 0x00};
-static const unsigned char s24[] = {0xF3, 0x0F, 0x10, 0x35, 0xD2, 0xA1, 0x5D, 0x00};
-static const unsigned char p24[] = {0xF3, 0x0F, 0x10, 0x35, 0x67, 0x70, 0x5C, 0x00};
+static const unsigned char s23[] = {0xF3, 0x0F, 0x10, 0x3D, 0xC5, 0xAA, 0x5B, 0x00};
+static const unsigned char p23[] = {0xF3, 0x0F, 0x10, 0x3D, 0x39, 0xFB, 0x59, 0x00};
+static const unsigned char s24[] = {0xF3, 0x0F, 0x10, 0x35, 0x32, 0x96, 0x5E, 0x00};
+static const unsigned char p24[] = {0xF3, 0x0F, 0x10, 0x35, 0xC7, 0x64, 0x5D, 0x00};
 static const unsigned char s25[] = {0xC7, 0x44, 0x24, 0x20, 0x13, 0x00, 0x00, 0x00};
 static const unsigned char p25[] = {0xC7, 0x44, 0x24, 0x20, 0x14, 0x00, 0x00, 0x00};
-static const unsigned char s26[] = {0xF3, 0x0F, 0x10, 0x05, 0x7B, 0xD1, 0x5D, 0x00};
-static const unsigned char p26[] = {0xF3, 0x0F, 0x10, 0x05, 0xEF, 0x21, 0x5C, 0x00};
-static const unsigned char s27[] = {0xF3, 0x0F, 0x10, 0x0D, 0xCF, 0xBC, 0x60, 0x00};
-static const unsigned char p27[] = {0xF3, 0x0F, 0x10, 0x0D, 0x64, 0x8B, 0x5F, 0x00};
+static const unsigned char s26[] = {0xF3, 0x0F, 0x10, 0x05, 0x9B, 0xCC, 0x5E, 0x00};
+static const unsigned char p26[] = {0xF3, 0x0F, 0x10, 0x05, 0x0F, 0x1D, 0x5D, 0x00};
+static const unsigned char s27[] = {0xF3, 0x0F, 0x10, 0x0D, 0x0F, 0xB8, 0x61, 0x00};
+static const unsigned char p27[] = {0xF3, 0x0F, 0x10, 0x0D, 0xA4, 0x86, 0x60, 0x00};
 static const unsigned char s28[] = {0xB8, 0x80, 0x00, 0x00, 0x00};
 static const unsigned char p28[] = {0xB8, 0x00, 0x01, 0x00, 0x00};
 static const unsigned char s29[] = {0xC7, 0x04, 0x1E, 0x00, 0x00, 0x80, 0xC6};
@@ -113,8 +113,8 @@ static const unsigned char s53[] = {0x41, 0xB8, 0x0C, 0x00, 0x00, 0x00};
 static const unsigned char p53[] = {0x41, 0xB8, 0x0D, 0x00, 0x00, 0x00};
 static const unsigned char s54[] = {0x8D, 0x41, 0xF4};
 static const unsigned char p54[] = {0x8D, 0x41, 0xF3};
-static const unsigned char s55[] = {0x44, 0x23, 0x0D, 0xC4, 0x66, 0x1F, 0x00};
-static const unsigned char p55[] = {0x44, 0x23, 0x0D, 0xC8, 0x66, 0x1F, 0x00};
+static const unsigned char s55[] = {0x44, 0x23, 0x0D, 0xA4, 0x46, 0x1F, 0x00};
+static const unsigned char p55[] = {0x44, 0x23, 0x0D, 0xA8, 0x46, 0x1F, 0x00};
 static const unsigned char s56[] = {0xC1, 0xEA, 0x0C};
 static const unsigned char p56[] = {0xC1, 0xEA, 0x0D};
 static const unsigned char s57[] = {0x41, 0xC1, 0xE1, 0x14};
@@ -123,8 +123,8 @@ static const unsigned char s58[] = {0x41, 0xC1, 0xF9, 0x14};
 static const unsigned char p58[] = {0x41, 0xC1, 0xF9, 0x13};
 static const unsigned char s59[] = {0x8D, 0x41, 0xF4};
 static const unsigned char p59[] = {0x8D, 0x41, 0xF3};
-static const unsigned char s60[] = {0x44, 0x23, 0x0D, 0x3E, 0x65, 0x1F, 0x00};
-static const unsigned char p60[] = {0x44, 0x23, 0x0D, 0x42, 0x65, 0x1F, 0x00};
+static const unsigned char s60[] = {0x44, 0x23, 0x0D, 0x1E, 0x45, 0x1F, 0x00};
+static const unsigned char p60[] = {0x44, 0x23, 0x0D, 0x22, 0x45, 0x1F, 0x00};
 static const unsigned char s61[] = {0xC1, 0xEA, 0x0C};
 static const unsigned char p61[] = {0xC1, 0xEA, 0x0D};
 static const unsigned char s62[] = {0x41, 0xC1, 0xE1, 0x14};
@@ -133,8 +133,8 @@ static const unsigned char s63[] = {0x41, 0xC1, 0xF9, 0x14};
 static const unsigned char p63[] = {0x41, 0xC1, 0xF9, 0x13};
 static const unsigned char s64[] = {0x8D, 0x41, 0xF4};
 static const unsigned char p64[] = {0x8D, 0x41, 0xF3};
-static const unsigned char s65[] = {0x44, 0x23, 0x0D, 0xB8, 0x63, 0x1F, 0x00};
-static const unsigned char p65[] = {0x44, 0x23, 0x0D, 0xBC, 0x63, 0x1F, 0x00};
+static const unsigned char s65[] = {0x44, 0x23, 0x0D, 0x98, 0x43, 0x1F, 0x00};
+static const unsigned char p65[] = {0x44, 0x23, 0x0D, 0x9C, 0x43, 0x1F, 0x00};
 static const unsigned char s66[] = {0xC1, 0xEA, 0x0C};
 static const unsigned char p66[] = {0xC1, 0xEA, 0x0D};
 static const unsigned char s67[] = {0x41, 0xC1, 0xE1, 0x14};
@@ -144,16 +144,16 @@ static const unsigned char p68[] = {0x41, 0xC1, 0xF9, 0x13};
 // Leaf visualization (mat_leafvis): AddLeafPortals clips each leaf to a world box of +-MAX_COORD_INTEGER, compiled in
 // as 16384 immediates and loads of shared +-16384.0f literals. Immediates are widened in place; loads are redirected
 // to existing +-32768.0f literals (the shared literals stay untouched).
-static const unsigned char s_lv_01[] = {0x63, 0x86, 0x2D, 0x00};
-static const unsigned char p_lv_01[] = {0xC7, 0x79, 0x2D, 0x00};
+static const unsigned char s_lv_01[] = {0xB2, 0x4D, 0x2D, 0x00};
+static const unsigned char p_lv_01[] = {0x16, 0x41, 0x2D, 0x00};
 static const unsigned char s_lv_02[] = {0x80, 0xC6};
 static const unsigned char p_lv_02[] = {0x00, 0xC7};
 static const unsigned char s_lv_03[] = {0x80, 0xC6};
 static const unsigned char p_lv_03[] = {0x00, 0xC7};
 static const unsigned char s_lv_04[] = {0x80, 0xC6};
 static const unsigned char p_lv_04[] = {0x00, 0xC7};
-static const unsigned char s_lv_05[] = {0xC9, 0x27, 0x30, 0x00};
-static const unsigned char p_lv_05[] = {0xCB, 0xC4, 0x38, 0x00};
+static const unsigned char s_lv_05[] = {0xC6, 0xEE, 0x2F, 0x00};
+static const unsigned char p_lv_05[] = {0x60, 0x51, 0x3A, 0x00};
 static const unsigned char s_lv_06[] = {0x80, 0xC6};
 static const unsigned char p_lv_06[] = {0x00, 0xC7};
 static const unsigned char s_lv_07[] = {0x80, 0xC6};
@@ -162,8 +162,8 @@ static const unsigned char s_lv_08[] = {0x80, 0xC6};
 static const unsigned char p_lv_08[] = {0x00, 0xC7};
 static const unsigned char s_lv_09[] = {0x80, 0xC6};
 static const unsigned char p_lv_09[] = {0x00, 0xC7};
-static const unsigned char s_lv_10[] = {0xC2, 0x24, 0x30, 0x00};
-static const unsigned char p_lv_10[] = {0xC4, 0xC1, 0x38, 0x00};
+static const unsigned char s_lv_10[] = {0x6F, 0xEB, 0x2F, 0x00};
+static const unsigned char p_lv_10[] = {0x09, 0x4E, 0x3A, 0x00};
 static const unsigned char s_lv_11[] = {0x80, 0xC6};
 static const unsigned char p_lv_11[] = {0x00, 0xC7};
 static const unsigned char s_lv_12[] = {0x80, 0xC6};
@@ -172,130 +172,130 @@ static const unsigned char s_lv_13[] = {0x80, 0xC6};
 static const unsigned char p_lv_13[] = {0x00, 0xC7};
 static const unsigned char s_lv_14[] = {0x80, 0xC6};
 static const unsigned char p_lv_14[] = {0x00, 0xC7};
-static const unsigned char s_lv_15[] = {0xDD, 0x21, 0x30, 0x00};
-static const unsigned char p_lv_15[] = {0xDF, 0xBE, 0x38, 0x00};
+static const unsigned char s_lv_15[] = {0x15, 0xE8, 0x2F, 0x00};
+static const unsigned char p_lv_15[] = {0xAF, 0x4A, 0x3A, 0x00};
 static const unsigned char s_lv_16[] = {0x80, 0xC6};
 static const unsigned char p_lv_16[] = {0x00, 0xC7};
 static const ProbeSite kSites[] = {
-    {"engine.dll", "P4-01", 0x00231D9A, 8, s0, p0, 0},
-    {"engine.dll", "P4-02", 0x00231DA2, 8, s1, p1, 0},
-    {"engine.dll", "P4-03", 0x004F3708, 12, s2, p2, 0},
-    {"engine.dll", "P4-04", 0x004F3718, 12, s3, p3, 0},
-    {"engine.dll", "P4-05", 0x003E7DE8, 4, s4, p4, 0},
-    {"engine.dll", "P4-06", 0x003E7DF0, 4, s5, p5, 0},
-    {"engine.dll", "P4-07a", 0x00215389, 8, s6, p6, 0},
-    {"engine.dll", "P4-07b", 0x002153A3, 8, s7, p7, 0},
-    {"engine.dll", "P4-07c", 0x002155C8, 7, s8, p8, 0},
-    {"engine.dll", "P4-07d", 0x002155D6, 7, s9, p9, 0},
-    {"engine.dll", "P4-07e", 0x00215641, 7, s10, p10, 0},
-    {"engine.dll", "P4-07f", 0x0021564F, 7, s11, p11, 0},
-    {"engine.dll", "P4-07g", 0x002156B9, 7, s12, p12, 0},
-    {"engine.dll", "P4-07h", 0x002156FB, 7, s13, p13, 0},
-    {"client.dll", "P4-12", 0x006EABAC, 6, s14, p14, 0},
-    {"client.dll", "P4-14", 0x008791E0, 4, s15, p15, 0},
-    {"server.dll", "P4-13", 0x00CA8778, 4, s16, p16, 0},
-    {"server.dll", "P4-15a", 0x003352D4, 8, s17, p17, 0},
-    {"server.dll", "P4-15b", 0x0033530D, 8, s18, p18, 0},
-    {"server.dll", "P4-15c", 0x00335345, 8, s19, p19, 0},
-    {"server.dll", "P4-15d", 0x0033537D, 8, s20, p20, 0},
-    {"server.dll", "P4-15e", 0x003353B5, 8, s21, p21, 0},
-    {"server.dll", "P4-15f", 0x003353ED, 8, s22, p22, 0},
-    {"server.dll", "P4-16a", 0x00335293, 8, s23, p23, 0},
-    {"server.dll", "P4-16b", 0x003352A2, 8, s24, p24, 0},
-    {"server.dll", "P5-08", 0x003037C6, 8, s25, p25, 0},
-    {"server.dll", "P5-09a", 0x0030379D, 8, s26, p26, 0},
-    {"server.dll", "P5-09b", 0x003037A5, 8, s27, p27, 0},
-    {"engine.dll", "partition-0", 0x0021829C, 5, s28, p28, 0},
-    {"engine.dll", "partition-1", 0x002182A8, 7, s29, p29, 0},
-    {"engine.dll", "partition-2", 0x002182B1, 8, s30, p30, 0},
-    {"engine.dll", "partition-3", 0x002182BC, 8, s31, p31, 0},
-    {"engine.dll", "coord-0", 0x0019FA93, 5, s32, p32, 0},
-    {"engine.dll", "coord-1", 0x002B39D7, 6, s33, p33, 0},
-    {"engine.dll", "coord-2", 0x002B4BBE, 3, s34, p34, 0},
-    {"engine.dll", "coord-3", 0x002B4BC3, 4, s35, p35, 0},
-    {"engine.dll", "coord-4", 0x002B4BCA, 6, s36, p36, 0},
-    {"engine.dll", "coord-5", 0x002B4BD9, 4, s37, p37, 0},
-    {"engine.dll", "coord-6", 0x002B4C32, 5, s38, p38, 0},
-    {"engine.dll", "mp-0", 0x002B3B7D, 6, s39, p39, 0},
-    {"engine.dll", "mp-1", 0x002B3C26, 6, s40, p40, 0},
-    {"engine.dll", "mp-2", 0x002B4F81, 3, s41, p41, 0},
-    {"engine.dll", "mp-3", 0x002B4F8A, 3, s42, p42, 0},
-    {"engine.dll", "mp-4", 0x002B4F90, 7, s43, p43, 0},
-    {"engine.dll", "mp-5", 0x002B4F9F, 3, s44, p44, 0},
-    {"engine.dll", "mp-6", 0x002B502B, 5, s45, p45, 0},
-    {"engine.dll", "mp-7", 0x002B5208, 3, s46, p46, 0},
-    {"engine.dll", "mp-8", 0x002B520D, 3, s47, p47, 0},
-    {"engine.dll", "mp-9", 0x002B5213, 7, s48, p48, 0},
-    {"engine.dll", "mp-10", 0x002B5222, 3, s49, p49, 0},
-    {"engine.dll", "mp-11", 0x002B522A, 5, s50, p50, 0},
-    {"engine.dll", "sound-writer-0", 0x0014FFEA, 6, s51, p51, 0},
-    {"engine.dll", "sound-writer-1", 0x00150079, 6, s52, p52, 0},
-    {"engine.dll", "sound-writer-2", 0x00150108, 6, s53, p53, 0},
-    {"engine.dll", "sound-reader-0", 0x0021361F, 3, s54, p54, 0},
-    {"engine.dll", "sound-reader-1", 0x00213625, 7, s55, p55, 0},
-    {"engine.dll", "sound-reader-2", 0x00213634, 3, s56, p56, 0},
-    {"engine.dll", "sound-reader-3", 0x00213717, 4, s57, p57, 0},
-    {"engine.dll", "sound-reader-4", 0x0021371B, 4, s58, p58, 0},
-    {"engine.dll", "sound-reader-5", 0x002137A5, 3, s59, p59, 0},
-    {"engine.dll", "sound-reader-6", 0x002137AB, 7, s60, p60, 0},
-    {"engine.dll", "sound-reader-7", 0x002137BA, 3, s61, p61, 0},
-    {"engine.dll", "sound-reader-8", 0x0021389D, 4, s62, p62, 0},
-    {"engine.dll", "sound-reader-9", 0x002138A1, 4, s63, p63, 0},
-    {"engine.dll", "sound-reader-10", 0x0021392B, 3, s64, p64, 0},
-    {"engine.dll", "sound-reader-11", 0x00213931, 7, s65, p65, 0},
-    {"engine.dll", "sound-reader-12", 0x00213940, 3, s66, p66, 0},
-    {"engine.dll", "sound-reader-13", 0x00213A22, 4, s67, p67, 0},
-    {"engine.dll", "sound-reader-14", 0x00213A26, 4, s68, p68, 0},
-    {"engine.dll", "LV-01", 0x000C0051, 4, s_lv_01, p_lv_01, 0},
-    {"engine.dll", "LV-02", 0x000C0064, 2, s_lv_02, p_lv_02, 0},
-    {"engine.dll", "LV-03", 0x000C00FA, 2, s_lv_03, p_lv_03, 0},
-    {"engine.dll", "LV-04", 0x000C01FA, 2, s_lv_04, p_lv_04, 0},
-    {"engine.dll", "LV-05", 0x000C0277, 4, s_lv_05, p_lv_05, 0},
-    {"engine.dll", "LV-06", 0x000C0291, 2, s_lv_06, p_lv_06, 0},
-    {"engine.dll", "LV-07", 0x000C0383, 2, s_lv_07, p_lv_07, 0},
-    {"engine.dll", "LV-08", 0x000C0419, 2, s_lv_08, p_lv_08, 0},
-    {"engine.dll", "LV-09", 0x000C0502, 2, s_lv_09, p_lv_09, 0},
-    {"engine.dll", "LV-10", 0x000C057E, 4, s_lv_10, p_lv_10, 0},
-    {"engine.dll", "LV-11", 0x000C0599, 2, s_lv_11, p_lv_11, 0},
-    {"engine.dll", "LV-12", 0x000C067C, 2, s_lv_12, p_lv_12, 0},
-    {"engine.dll", "LV-13", 0x000C070A, 2, s_lv_13, p_lv_13, 0},
-    {"engine.dll", "LV-14", 0x000C07F6, 2, s_lv_14, p_lv_14, 0},
-    {"engine.dll", "LV-15", 0x000C0863, 4, s_lv_15, p_lv_15, 0},
-    {"engine.dll", "LV-16", 0x000C087D, 2, s_lv_16, p_lv_16, 0},
+    {"engine.dll", "P4-01", 0x0022F27A, 8, s0, p0, 0},
+    {"engine.dll", "P4-02", 0x0022F282, 8, s1, p1, 0},
+    {"engine.dll", "P4-03", 0x004EE708, 12, s2, p2, 0},
+    {"engine.dll", "P4-04", 0x004EE718, 12, s3, p3, 0},
+    {"engine.dll", "P4-05", 0x003E3EC8, 4, s4, p4, 0},
+    {"engine.dll", "P4-06", 0x003E3ED0, 4, s5, p5, 0},
+    {"engine.dll", "P4-07a", 0x00212A39, 8, s6, p6, 0},
+    {"engine.dll", "P4-07b", 0x00212A53, 8, s7, p7, 0},
+    {"engine.dll", "P4-07c", 0x00212C78, 7, s8, p8, 0},
+    {"engine.dll", "P4-07d", 0x00212C86, 7, s9, p9, 0},
+    {"engine.dll", "P4-07e", 0x00212CF1, 7, s10, p10, 0},
+    {"engine.dll", "P4-07f", 0x00212CFF, 7, s11, p11, 0},
+    {"engine.dll", "P4-07g", 0x00212D69, 7, s12, p12, 0},
+    {"engine.dll", "P4-07h", 0x00212DAB, 7, s13, p13, 0},
+    {"client.dll", "P4-12", 0x006E5C0C, 6, s14, p14, 0},
+    {"client.dll", "P4-14", 0x008741E0, 4, s15, p15, 0},
+    {"server.dll", "P4-13", 0x00CB57A8, 4, s16, p16, 0},
+    {"server.dll", "P4-15a", 0x00331FB4, 8, s17, p17, 0},
+    {"server.dll", "P4-15b", 0x00331FED, 8, s18, p18, 0},
+    {"server.dll", "P4-15c", 0x00332025, 8, s19, p19, 0},
+    {"server.dll", "P4-15d", 0x0033205D, 8, s20, p20, 0},
+    {"server.dll", "P4-15e", 0x00332095, 8, s21, p21, 0},
+    {"server.dll", "P4-15f", 0x003320CD, 8, s22, p22, 0},
+    {"server.dll", "P4-16a", 0x00331F73, 8, s23, p23, 0},
+    {"server.dll", "P4-16b", 0x00331F82, 8, s24, p24, 0},
+    {"server.dll", "P5-08", 0x002FFDC6, 8, s25, p25, 0},
+    {"server.dll", "P5-09a", 0x002FFD9D, 8, s26, p26, 0},
+    {"server.dll", "P5-09b", 0x002FFDA5, 8, s27, p27, 0},
+    {"engine.dll", "partition-0", 0x0021595C, 5, s28, p28, 0},
+    {"engine.dll", "partition-1", 0x00215968, 7, s29, p29, 0},
+    {"engine.dll", "partition-2", 0x00215971, 8, s30, p30, 0},
+    {"engine.dll", "partition-3", 0x0021597C, 8, s31, p31, 0},
+    {"engine.dll", "coord-0", 0x0019E0F3, 5, s32, p32, 0},
+    {"engine.dll", "coord-1", 0x002B0A27, 6, s33, p33, 0},
+    {"engine.dll", "coord-2", 0x002B1C0E, 3, s34, p34, 0},
+    {"engine.dll", "coord-3", 0x002B1C13, 4, s35, p35, 0},
+    {"engine.dll", "coord-4", 0x002B1C1A, 6, s36, p36, 0},
+    {"engine.dll", "coord-5", 0x002B1C29, 4, s37, p37, 0},
+    {"engine.dll", "coord-6", 0x002B1C82, 5, s38, p38, 0},
+    {"engine.dll", "mp-0", 0x002B0BCD, 6, s39, p39, 0},
+    {"engine.dll", "mp-1", 0x002B0C76, 6, s40, p40, 0},
+    {"engine.dll", "mp-2", 0x002B1FD1, 3, s41, p41, 0},
+    {"engine.dll", "mp-3", 0x002B1FDA, 3, s42, p42, 0},
+    {"engine.dll", "mp-4", 0x002B1FE0, 7, s43, p43, 0},
+    {"engine.dll", "mp-5", 0x002B1FEF, 3, s44, p44, 0},
+    {"engine.dll", "mp-6", 0x002B207B, 5, s45, p45, 0},
+    {"engine.dll", "mp-7", 0x002B2258, 3, s46, p46, 0},
+    {"engine.dll", "mp-8", 0x002B225D, 3, s47, p47, 0},
+    {"engine.dll", "mp-9", 0x002B2263, 7, s48, p48, 0},
+    {"engine.dll", "mp-10", 0x002B2272, 3, s49, p49, 0},
+    {"engine.dll", "mp-11", 0x002B227A, 5, s50, p50, 0},
+    {"engine.dll", "sound-writer-0", 0x0014EAFA, 6, s51, p51, 0},
+    {"engine.dll", "sound-writer-1", 0x0014EB89, 6, s52, p52, 0},
+    {"engine.dll", "sound-writer-2", 0x0014EC18, 6, s53, p53, 0},
+    {"engine.dll", "sound-reader-0", 0x00210CAF, 3, s54, p54, 0},
+    {"engine.dll", "sound-reader-1", 0x00210CB5, 7, s55, p55, 0},
+    {"engine.dll", "sound-reader-2", 0x00210CC4, 3, s56, p56, 0},
+    {"engine.dll", "sound-reader-3", 0x00210DA7, 4, s57, p57, 0},
+    {"engine.dll", "sound-reader-4", 0x00210DAB, 4, s58, p58, 0},
+    {"engine.dll", "sound-reader-5", 0x00210E35, 3, s59, p59, 0},
+    {"engine.dll", "sound-reader-6", 0x00210E3B, 7, s60, p60, 0},
+    {"engine.dll", "sound-reader-7", 0x00210E4A, 3, s61, p61, 0},
+    {"engine.dll", "sound-reader-8", 0x00210F2D, 4, s62, p62, 0},
+    {"engine.dll", "sound-reader-9", 0x00210F31, 4, s63, p63, 0},
+    {"engine.dll", "sound-reader-10", 0x00210FBB, 3, s64, p64, 0},
+    {"engine.dll", "sound-reader-11", 0x00210FC1, 7, s65, p65, 0},
+    {"engine.dll", "sound-reader-12", 0x00210FD0, 3, s66, p66, 0},
+    {"engine.dll", "sound-reader-13", 0x002110B2, 4, s67, p67, 0},
+    {"engine.dll", "sound-reader-14", 0x002110B6, 4, s68, p68, 0},
+    {"engine.dll", "LV-01", 0x000BF912, 4, s_lv_01, p_lv_01, 0},
+    {"engine.dll", "LV-02", 0x000BF92D, 2, s_lv_02, p_lv_02, 0},
+    {"engine.dll", "LV-03", 0x000BF9E8, 2, s_lv_03, p_lv_03, 0},
+    {"engine.dll", "LV-04", 0x000BFAED, 2, s_lv_04, p_lv_04, 0},
+    {"engine.dll", "LV-05", 0x000BFB8A, 4, s_lv_05, p_lv_05, 0},
+    {"engine.dll", "LV-06", 0x000BFBA4, 2, s_lv_06, p_lv_06, 0},
+    {"engine.dll", "LV-07", 0x000BFC97, 2, s_lv_07, p_lv_07, 0},
+    {"engine.dll", "LV-08", 0x000BFD4C, 2, s_lv_08, p_lv_08, 0},
+    {"engine.dll", "LV-09", 0x000BFE47, 2, s_lv_09, p_lv_09, 0},
+    {"engine.dll", "LV-10", 0x000BFEE1, 4, s_lv_10, p_lv_10, 0},
+    {"engine.dll", "LV-11", 0x000BFEFC, 2, s_lv_11, p_lv_11, 0},
+    {"engine.dll", "LV-12", 0x000BFFF2, 2, s_lv_12, p_lv_12, 0},
+    {"engine.dll", "LV-13", 0x000C009F, 2, s_lv_13, p_lv_13, 0},
+    {"engine.dll", "LV-14", 0x000C01A8, 2, s_lv_14, p_lv_14, 0},
+    {"engine.dll", "LV-15", 0x000C023B, 4, s_lv_15, p_lv_15, 0},
+    {"engine.dll", "LV-16", 0x000C0255, 2, s_lv_16, p_lv_16, 0},
 };
 static const ProbeFile kFiles[] = {
-    {"engine.dll", "820EE9E57E87BECA001DC6E92EB7A9658E50BF238610DE424DD666F5D94C0677", "", 0x180000000ull},
-    {"client.dll", "2872130C441A77FBFA9A911D7CF6CADB8DA873C98C88784FF79380726DE3FB9E", "", 0x180000000ull},
-    {"server.dll", "0263F2B3E4504F8D423F7459F6435DA9C0EA1BDFD67EF2D7E59A21C56B7861DE", "", 0x180000000ull},
+    {"engine.dll", "F9F5C82ECE63EDA665DE7B95605862E0305DD937E0F8B303BCFAC7F84F47080C", "", 0x180000000ull},
+    {"client.dll", "B5F6D092C06FE3E64A70C67C487D4782AC9995CE9A80CDBD8F3B32CD05F0CC08", "", 0x180000000ull},
+    {"server.dll", "29BC78A174FBBC37F639366D3CEA88341EF35186280028E9997DC9EAF7EE22EA", "", 0x180000000ull},
 };
 static const unsigned char a_crcfunc[] = {0x40, 0x55, 0x41, 0x54, 0x48, 0x8B, 0xEC, 0x48, 0x83, 0xEC, 0x58, 0x48, 0x8D, 0x4D, 0x18, 0xE8};
-static const unsigned char a_getter[] = {0x8B, 0x05, 0xCE, 0x33, 0x70, 0x00, 0xC3};
-static const unsigned char a_store[] = {0xE8, 0xA0, 0xF6, 0xFF, 0xFF, 0x89, 0x05, 0xEE, 0x32, 0x70, 0x00};
-static const unsigned char a_hs_name[] = {0x41, 0xB8, 0x00, 0x01, 0x00, 0x00, 0x48, 0x8D, 0x0D, 0x16, 0x0A, 0x6E, 0x00, 0x48, 0x8B, 0xD3, 0xE8, 0x4E, 0x23, 0x0D, 0x00};
-static const unsigned char a_hs_state[] = {0x48, 0x8B, 0x5C, 0x24, 0x30, 0xC7, 0x05, 0xCE, 0x09, 0x6E, 0x00, 0x03, 0x00, 0x00, 0x00, 0x48, 0x83, 0xC4, 0x20, 0x5F, 0xC3};
+static const unsigned char a_getter[] = {0x8B, 0x05, 0xAE, 0xFC, 0x6F, 0x00, 0xC3};
+static const unsigned char a_store[] = {0xE8, 0x94, 0xF6, 0xFF, 0xFF, 0x89, 0x05, 0xC2, 0xFB, 0x6F, 0x00};
+static const unsigned char a_hs_name[] = {0x41, 0xB8, 0x00, 0x01, 0x00, 0x00, 0x48, 0x8D, 0x0D, 0x96, 0xD9, 0x6D, 0x00, 0x48, 0x8B, 0xD3, 0xE8, 0x5E, 0x14, 0x0D, 0x00};
+static const unsigned char a_hs_state[] = {0x48, 0x8B, 0x5C, 0x24, 0x30, 0xC7, 0x05, 0x4E, 0xD9, 0x6D, 0x00, 0x03, 0x00, 0x00, 0x00, 0x48, 0x83, 0xC4, 0x20, 0x5F, 0xC3};
 static const unsigned char a_spawn[] = {0x40, 0x55, 0x53, 0x56, 0x57, 0x41, 0x55, 0x41, 0x56, 0x48, 0x8D, 0xAC, 0x24, 0x58, 0xFD, 0xFF, 0xFF};
-static const unsigned char a_clnew[] = {0x40, 0x57, 0x48, 0x81, 0xEC, 0x20, 0x01, 0x00, 0x00, 0x48, 0x8B, 0x05, 0x98, 0xFF, 0x44, 0x00};
+static const unsigned char a_clnew[] = {0x40, 0x57, 0x48, 0x81, 0xEC, 0x20, 0x01, 0x00, 0x00, 0x48, 0x8B, 0x05, 0x28, 0xB3, 0x44, 0x00};
 static const ProbeSite kAnchors[] = {
-    {"engine.dll", "crcfunc", 0x001AC990, 16, a_crcfunc, a_crcfunc, 0},
-    {"engine.dll", "getter", 0x001AD210, 7, a_getter, a_getter, 0},
-    {"engine.dll", "store", 0x001AD2EB, 11, a_store, a_store, 0},
-    {"engine.dll", "hs_name", 0x001D57CD, 21, a_hs_name, a_hs_name, 0},
-    {"engine.dll", "hs_state", 0x001D57F7, 21, a_hs_state, a_hs_state, 0},
+    {"engine.dll", "crcfunc", 0x001AAFB0, 16, a_crcfunc, a_crcfunc, 0},
+    {"engine.dll", "getter", 0x001AB830, 7, a_getter, a_getter, 0},
+    {"engine.dll", "store", 0x001AB917, 11, a_store, a_store, 0},
+    {"engine.dll", "hs_name", 0x001D374D, 21, a_hs_name, a_hs_name, 0},
+    {"engine.dll", "hs_state", 0x001D3777, 21, a_hs_state, a_hs_state, 0},
 };
 static const ProbeSite kHooks[] = {
-    {"engine.dll", "spawn", 0x0015BC80, 17, a_spawn, a_spawn, 0},
-    {"engine.dll", "clnew", 0x000AA830, 16, a_clnew, a_clnew, 0},
+    {"engine.dll", "spawn", 0x0015A5E0, 17, a_spawn, a_spawn, 0},
+    {"engine.dll", "clnew", 0x000AA420, 16, a_clnew, a_clnew, 0},
 };
-static const unsigned kCrcFuncRva = 0x001AC990;
-static const unsigned kCrcGlobalRva = 0x008B05E4;
-static const unsigned kHostStateRva = 0x008B61D0;
+static const unsigned kCrcFuncRva = 0x001AAFB0;
+static const unsigned kCrcGlobalRva = 0x008AB4E4;
+static const unsigned kHostStateRva = 0x008B10D0;
 static const unsigned kClStateOff = 0x15C;
 static const unsigned kClLevelOff = 0x1D8;
 const size_t kPropBits = 0x14, kPropLow = 0x18, kPropHigh = 0x1C, kPropVarName = 0x48, kPropHLMul = 0x50, kPropFlags = 0x54;
 const size_t kTblCount = 0x08, kTblName = 0x10;
 const FsProvider kFsProviders[] = {
-    {"filesystem_stdio.dll", "0C3DEC29640919C0B1BD652F1C2DE9F5B064B3E864888014DE484A57B9FA8986", 0, 0x000AFC18,
-     {0x00020800, 0x00024BF0, 0x0001EEB0, 0x000148F0, 0x00022E10}},
+    {"filesystem_stdio.dll", "AA8B2CA59CA602623E0E74705EA1F31E4A355273FC85D66C80615ED844BAA191", 0, 0x000AFBE8,
+     {0x00020930, 0x00024BF0, 0x0001F120, 0x00014470, 0x00022F40}},
 };
 // ---- Lua enum function hooks (server.dll, client.dll; lua_enums.h) ----
 // The function that fills a Lua state's global table with the Source enums (found through the "MAX_EDICT_BITS"
@@ -305,10 +305,10 @@ const FsProvider kFsProviders[] = {
 //   g->vtable[kLuaSetDoubleSlot](g, name, double) is SetMemberDouble.
 static const unsigned char a_enums[] = {0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x08, 0x48, 0x89, 0x70, 0x10, 0x57, 0x48, 0x81, 0xEC, 0xC0, 0x00, 0x00, 0x00};
 static const ProbeSite kEnumHooks[] = {
-    {"server.dll", "enums", 0x000FE2B0, 19, a_enums, a_enums, 0},
-    {"client.dll", "enums", 0x000854A0, 19, a_enums, a_enums, 0},
+    {"server.dll", "enums", 0x000FA030, 19, a_enums, a_enums, 0},
+    {"client.dll", "enums", 0x000855D0, 19, a_enums, a_enums, 0},
 };
 static const unsigned kLuaGlobalSlot = 0x1D0;
 static const unsigned kLuaSetDoubleSlot = 0x1A8;
-const MapExtentsVar kMapExtents = {0x00A3B580, 0x006EABB8, 0x006EABAC, 0x18, 0x38, 0x40, 0x48, 0x50, 0x54, 0x58};
+const MapExtentsVar kMapExtents = {0x00A36580, 0x006E5C18, 0x006E5C0C, 0x18, 0x38, 0x40, 0x48, 0x50, 0x54, 0x58};
 }
